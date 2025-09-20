@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator || Prabhakar Ranjan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="calculator-solid-full.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Pinyon+Script&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Press+Start+2P&family=Raleway:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="logo white.ico" alt="Logo" class="navbar-logo">
+            <span class="navbar-title">Prabhakar Ranjan</span>
+        </div>
+        <div class="navbar-right">
+            <button class="details-btn" id="openSidebar">View Project Details</button>
+        </div>
+    </nav>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <button class="close-btn" id="closeSidebar">&times;</button>
+            <h2>Project Details</h2>
+            <ul>
+                <li><strong>Project Name:</strong> Basic Calculator</li>
+                <li><strong>Assigned Date:</strong> 21 August 2025</li>
+                <li><strong>Completion Date:</strong> 18 Sept. 2025</li>
+                <li><strong>Done By:</strong> Prabhakar Ranjan</li>
+                <li><strong>Purpose:</strong> For Code Alpha Internship</li>
+                <li><strong>Category:</strong> Calculator | Web Application</li>
+                <li><strong>Description:</strong> This project is a simple, responsive calculator built with HTML, CSS, and JavaScript. It supports basic arithmetic operations and is styled to match a modern, clean aesthetic. This project was a part of assignment on my Internship at Code Alpha.</li>
+            </ul>
+        </div>
+    </aside>
+
+
+    <h1> Basic Calculator </h1>
+    <div class="calculator">
+        <div class="display" id="display" aria-label="Calculator display">0</div>
+        <div class="buttons">
+            <button class="clear" data-action="clear">C</button>
+            <button data-action="backspace">←</button>
+            <button data-action="%">%</button>
+            <button class="operator" data-action="/">÷</button>
+
+            <button data-action="7">7</button>
+            <button data-action="8">8</button>
+            <button data-action="9">9</button>
+            <button class="operator" data-action="*">×</button>
+
+            <button data-action="4">4</button>
+            <button data-action="5">5</button>
+            <button data-action="6">6</button>
+            <button class="operator" data-action="-">−</button>
+
+            <button data-action="1">1</button>
+            <button data-action="2">2</button>
+            <button data-action="3">3</button>
+            <button class="operator" data-action="+">+</button>
+
+            <button data-action="0" style="grid-column: span 2;">0</button>
+            <button data-action=".">.</button>
+            <button class="solve" data-action="=">=</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+
+body {
+    background: #fafbff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 72px; /* space for fixed navbar */
+    justify-content: center; /* center vertically */
+    font-family: "Poppins", sans-serif;
+    
+}
+h1{
+    color: #000620;
+    width: 320px;
+    text-align: center;
+}
+.calculator {
+    background: #e3e9ff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    width: 320px;
+}
+.display {
+    background: hwb(229 70% 0%);
+    color: #001e94;
+    font-size: 2em;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: right;
+    margin-bottom: 15px;
+    min-height: 40px;
+    overflow-x: auto;
+    position: relative;
+    white-space: nowrap;
+}
+.caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: #001e94;
+    vertical-align: middle;
+    margin-left: 2px;
+}
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+button {
+    padding: 0;
+    font-size: 1.1em;
+    border: 1px solid #00092b;
+    border-radius: 5px;
+    background: #e3e9ff;
+    color: #00092b;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+    height: 56px;
+    box-sizing: border-box;
+}
+button:hover {
+    background: #f2f4ff;
+}
+.operator {
+    background: #001e94;
+    color: #fff;
+}
+.operator:hover {
+    background: #f2f4ff;
+    color: #001e94;
+}
+.solve {
+    background: #001e94;
+    color: #fff;
+}
+.solve:hover {
+    background: #e08a00;
+}
+.clear {
+    background: #e08a00;
+    color: #fff;
+}
+.clear:hover {
+    background: #2954ff;
+}
+.nav-controls { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+.nav-controls button { padding:8px 12px; font-size:0.95rem; border-radius:6px; }
+
+@media (max-width: 480px) {
+    .calculator {
+        width: 95vw;
+        padding: 10px;
+    }
+    .display {
+        font-size: 1.3em;
+        padding: 10px;
+        min-height: 30px;
+    }
+    .buttons {
+        gap: 6px;
+        grid-auto-rows: minmax(44px, auto);
+    }
+    button {
+        padding: 0;
+        font-size: 1em;
+        height: 48px;
+    }
+}
+@media (max-width: 340px) {
+    .calculator {
+        width: 100vw;
+        padding: 5px;
+    }
+    .display {
+        font-size: 1em;
+        padding: 6px;
+        min-height: 20px;
+    }
+    button {
+        padding: 0;
+        font-size: 0.9em;
+        height: 40px;
+    }
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: rgba(0,30,148,0.95);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    box-sizing: border-box;
+    z-index: 9999;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+.navbar-logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 6px;
+    margin-right: 12px;
+    object-fit: contain;
+    background: transparent; /* allow transparent PNG to show through */
+    border: none; /* remove border so transparent areas are visible */
+    display: block;
+}
+.navbar-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.navbar-right .details-btn {
+    background: #e08a00;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.navbar-right .details-btn:hover {
+    background: #2954ff;
+    color: #fff;
+}
+
+.sidebar {
+    position: fixed;
+    top: 64px;
+    right: -350px;
+    width: 320px;
+    height: calc(100vh - 64px);
+    background: #e3e9ff;
+    color: #001e94;
+    box-shadow: -2px 0 16px rgba(0,0,0,0.15);
+    transition: right 0.3s;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+}
+.sidebar.open {
+    right: 0;
+}
+.sidebar-content {
+    padding: 28px 22px 18px 22px;
+    height: 100%;
+    overflow-y: auto;
+}
+.sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 1.25em;
+    color: #001e94;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar ul li {
+    margin-bottom: 14px;
+    font-size: 1em;
+}
+.sidebar ul strong {
+    color: #001e94;
+}
+.close-btn {
+    /* position: absolute; */
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #e08a00;
+    cursor: pointer;
+    line-height: 1;
+}
+@media (max-width: 480px) {
+    .sidebar {
+        width: 90vw;
+    }
+    .navbar-title { display: none; }
+    .navbar { padding: 10px; height: 56px; }
+    body { padding-top: 56px; }
+}
+/* Keep calculator fixed at 320px on desktop; responsive rules below handle smaller widths */
+.calculator { width: 320px; }
+h1 { width: 320px; }
